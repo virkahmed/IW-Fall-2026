@@ -1,0 +1,12 @@
+jax==0.12.0.1
+jaxlib==0.12.0.1
+mujoco==3.17.0
+mujoco-mjx==3.17.0
+brax==0.14.2
+flax==0.12.10
+optax==0.2.8
+orbax-checkpoint==0.12.8
+numpy==2.5.4
+scipy==1.18.1
+mediapy==1.2.7
+matplotlib  # summarize_multi.py only

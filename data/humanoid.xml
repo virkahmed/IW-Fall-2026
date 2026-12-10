@@ -1,0 +1,217 @@
+<mujoco model="mixamo_humanoid">
+  <compiler angle="radian" autolimits="true" />
+  <option timestep="0.004167" integrator="implicitfast" iterations="4" ls_iterations="8" />
+  <default>
+    <default class="body">
+      <joint armature="0.02" damping="1.0" limited="true" />
+      <geom contype="0" conaffinity="1" condim="3" friction="1.0 0.02 0.01" density="952.8" rgba="0.85 0.55 0.35 1" />
+    </default>
+  </default>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1=".25 .3 .35" rgb2=".2 .25 .3" width="300" height="300" />
+    <material name="grid" texture="grid" texrepeat="8 8" reflectance="0" />
+  </asset>
+  <worldbody>
+    <light pos="0 0 4" dir="0 0 -1" directional="true" />
+    <geom name="floor" type="plane" size="50 50 .1" material="grid" contype="1" conaffinity="0" condim="3" friction="1.0 0.02 0.01" />
+    <camera name="track" mode="trackcom" pos="0 -4.0 1.5" xyaxes="1 0 0 0 0.18 1" />
+    <body name="0_Hips" pos="0.0000 -0.0000 0.8623" childclass="body">
+      <freejoint name="root" />
+      <geom type="capsule" name="0_Hips_geom0" size="0.09" fromto="0.0000 0.0000 0.0000 0.0000 0.0066 0.0532" />
+      <geom type="capsule" name="0_Hips_geom1" size="0.09" fromto="0.0000 0.0000 0.0000 -0.0489 0.0003 -0.0357" />
+      <geom type="capsule" name="0_Hips_geom2" size="0.09" fromto="0.0000 0.0000 0.0000 0.0489 0.0003 -0.0357" />
+      <body name="1_Spine" pos="0.0000 0.0110 0.0887">
+        <joint name="1_Spine_x" type="hinge" axis="1 0 0" range="-0.499 1.509" class="body" />
+        <joint name="1_Spine_y" type="hinge" axis="0 1 0" range="-0.625 0.612" class="body" />
+        <joint name="1_Spine_z" type="hinge" axis="0 0 1" range="-0.724 0.803" class="body" />
+        <geom type="capsule" name="1_Spine_geom0" size="0.085" fromto="0.0000 0.0000 0.0000 -0.0000 0.0127 0.1041" />
+        <body name="4_Spine" pos="-0.0000 0.0127 0.1041">
+          <joint name="4_Spine_z" type="hinge" axis="0 0 1" range="-0.549 0.610" class="body" />
+          <joint name="4_Spine_y" type="hinge" axis="0 1 0" range="-0.454 0.483" class="body" />
+          <joint name="4_Spine_x" type="hinge" axis="1 0 0" range="-0.446 0.848" class="body" />
+          <geom type="capsule" name="4_Spine_geom0" size="0.085" fromto="0.0000 0.0000 0.0000 -0.0000 0.0145 0.1194" />
+          <body name="7_Spine" pos="-0.0000 0.0145 0.1194">
+            <joint name="7_Spine_z" type="hinge" axis="0 0 1" range="-0.512 0.576" class="body" />
+            <joint name="7_Spine_y" type="hinge" axis="0 1 0" range="-0.464 0.475" class="body" />
+            <joint name="7_Spine_x" type="hinge" axis="1 0 0" range="-0.485 0.848" class="body" />
+            <geom type="capsule" name="7_Spine_geom2" size="0.085" fromto="0.0000 0.0000 0.0000 -0.0000 -0.0071 0.1343" />
+            <geom type="capsule" name="7_Spine_chest" size="0.08" fromto="-0.08 0.0 0.06 0.08 0.0 0.06" />
+            <body name="10_Left_Shoulder" pos="0.0545 -0.0063 0.0814">
+              <joint name="10_Left_Shoulder_z" type="hinge" axis="0 0 1" range="-1.375 0.800" class="body" />
+              <joint name="10_Left_Shoulder_x" type="hinge" axis="1 0 0" range="-1.080 0.789" class="body" />
+              <joint name="10_Left_Shoulder_y" type="hinge" axis="0 1 0" range="-1.266 0.856" class="body" />
+              <geom type="capsule" name="10_Left_Shoulder_geom0" size="0.05" fromto="0.0000 0.0000 0.0000 0.1131 0.0232 -0.0024" />
+              <body name="15_Left_Upper_Arm" pos="0.1131 0.0232 -0.0024">
+                <joint name="15_Left_Upper_Arm_x" type="hinge" axis="1 0 0" range="-3.142 3.142" class="body" />
+                <joint name="15_Left_Upper_Arm_z" type="hinge" axis="0 0 1" range="-1.703 1.310" class="body" />
+                <joint name="15_Left_Upper_Arm_y" type="hinge" axis="0 1 0" range="-3.142 3.142" class="body" />
+                <geom type="capsule" name="15_Left_Upper_Arm_geom0" size="0.045" fromto="0.0000 0.0000 0.0000 0.2449 0.0000 -0.0000" />
+                <body name="18_Left_Forearm" pos="0.2449 0.0000 -0.0000">
+                  <joint name="18_Left_Forearm_z" type="hinge" axis="0 0 1" range="-2.875 0.260" class="body" />
+                  <joint name="18_Left_Forearm_y" type="hinge" axis="0 1 0" range="-0.853 0.936" class="body" />
+                  <joint name="18_Left_Forearm_x" type="hinge" axis="1 0 0" range="-2.229 1.526" class="body" />
+                  <geom type="capsule" name="18_Left_Forearm_geom0" size="0.038" fromto="0.0000 0.0000 0.0000 0.2467 0.0000 -0.0000" />
+                  <body name="20_Left_Hand" pos="0.2467 0.0000 -0.0000">
+                    <joint name="20_Left_Hand_y" type="hinge" axis="0 1 0" range="-1.883 1.315" class="body" />
+                    <joint name="20_Left_Hand_z" type="hinge" axis="0 0 1" range="-1.307 1.301" class="body" />
+                    <joint name="20_Left_Hand_x" type="hinge" axis="1 0 0" range="-2.918 1.921" class="body" />
+                    <geom type="sphere" name="20_Left_Hand_geom" pos="0.06 0 0" size="0.04" />
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="11_Right_Shoulder" pos="-0.0546 -0.0063 0.0814">
+              <joint name="11_Right_Shoulder_z" type="hinge" axis="0 0 1" range="-0.895 1.236" class="body" />
+              <joint name="11_Right_Shoulder_y" type="hinge" axis="0 1 0" range="-0.847 1.022" class="body" />
+              <joint name="11_Right_Shoulder_x" type="hinge" axis="1 0 0" range="-1.264 0.820" class="body" />
+              <geom type="capsule" name="11_Right_Shoulder_geom0" size="0.05" fromto="0.0000 0.0000 0.0000 -0.1131 0.0232 -0.0024" />
+              <body name="16_Right_Upper_Arm" pos="-0.1131 0.0232 -0.0024">
+                <joint name="16_Right_Upper_Arm_z" type="hinge" axis="0 0 1" range="-3.142 2.313" class="body" />
+                <joint name="16_Right_Upper_Arm_y" type="hinge" axis="0 1 0" range="-1.688 1.092" class="body" />
+                <joint name="16_Right_Upper_Arm_x" type="hinge" axis="1 0 0" range="-2.223 3.142" class="body" />
+                <geom type="capsule" name="16_Right_Upper_Arm_geom0" size="0.045" fromto="0.0000 0.0000 0.0000 -0.2449 -0.0000 -0.0000" />
+                <body name="19_Right_Forearm" pos="-0.2449 -0.0000 -0.0000">
+                  <joint name="19_Right_Forearm_z" type="hinge" axis="0 0 1" range="-0.260 2.878" class="body" />
+                  <joint name="19_Right_Forearm_y" type="hinge" axis="0 1 0" range="-0.986 1.003" class="body" />
+                  <joint name="19_Right_Forearm_x" type="hinge" axis="1 0 0" range="-1.612 1.816" class="body" />
+                  <geom type="capsule" name="19_Right_Forearm_geom0" size="0.038" fromto="0.0000 0.0000 0.0000 -0.2467 -0.0000 -0.0000" />
+                  <body name="21_Right_Hand" pos="-0.2467 -0.0000 -0.0000">
+                    <joint name="21_Right_Hand_x" type="hinge" axis="1 0 0" range="-2.258 1.888" class="body" />
+                    <joint name="21_Right_Hand_z" type="hinge" axis="0 0 1" range="-1.142 1.228" class="body" />
+                    <joint name="21_Right_Hand_y" type="hinge" axis="0 1 0" range="-1.251 1.839" class="body" />
+                    <geom type="sphere" name="21_Right_Hand_geom" pos="-0.06 0 0" size="0.04" />
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="12_Neck" pos="-0.0000 -0.0071 0.1343">
+              <joint name="12_Neck_x" type="hinge" axis="1 0 0" range="-1.135 0.834" class="body" />
+              <joint name="12_Neck_y" type="hinge" axis="0 1 0" range="-0.688 0.732" class="body" />
+              <joint name="12_Neck_z" type="hinge" axis="0 0 1" range="-1.015 1.037" class="body" />
+              <geom type="capsule" name="12_Neck_geom0" size="0.045" fromto="0.0000 0.0000 0.0000 -0.0000 -0.0281 0.0922" />
+              <body name="17_Head" pos="-0.0000 -0.0281 0.0922">
+                <joint name="17_Head_x" type="hinge" axis="1 0 0" range="-1.427 0.929" class="body" />
+                <joint name="17_Head_y" type="hinge" axis="0 1 0" range="-0.840 0.867" class="body" />
+                <joint name="17_Head_z" type="hinge" axis="0 0 1" range="-1.464 1.689" class="body" />
+                <geom type="sphere" name="17_Head_geom" pos="0 0 0.08" size="0.095" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="2_Right_Thigh" pos="-0.0815 0.0005 -0.0595">
+        <joint name="2_Right_Thigh_z" type="hinge" axis="0 0 1" range="-1.380 0.801" class="body" />
+        <joint name="2_Right_Thigh_y" type="hinge" axis="0 1 0" range="-0.826 1.120" class="body" />
+        <joint name="2_Right_Thigh_x" type="hinge" axis="1 0 0" range="-2.724 0.673" class="body" />
+        <geom type="capsule" name="2_Right_Thigh_geom0" size="0.065" fromto="0.0000 0.0000 0.0000 -0.0019 0.0039 -0.3083" />
+        <body name="5_Right_Shin" pos="-0.0022 0.0046 -0.3627">
+          <joint name="5_Right_Shin_x" type="hinge" axis="1 0 0" range="-0.296 2.937" class="body" />
+          <joint name="5_Right_Shin_y" type="hinge" axis="0 1 0" range="-0.474 0.600" class="body" />
+          <joint name="5_Right_Shin_z" type="hinge" axis="0 0 1" range="-1.393 0.997" class="body" />
+          <geom type="capsule" name="5_Right_Shin_geom0" size="0.05" fromto="0.0000 0.0000 0.0000 0.0019 0.0156 -0.3193" />
+          <body name="8_Right_Foot" pos="0.0022 0.0184 -0.3757">
+            <joint name="8_Right_Foot_x" type="hinge" axis="1 0 0" range="-1.302 1.199" class="body" />
+            <joint name="8_Right_Foot_y" type="hinge" axis="0 1 0" range="-0.893 0.792" class="body" />
+            <joint name="8_Right_Foot_z" type="hinge" axis="0 0 1" range="-0.970 0.909" class="body" />
+            <geom type="box" name="8_Right_Foot_geom" pos="-0.0016 -0.0324 -0.0272" size="0.0450 0.0924 0.0272" />
+            <body name="13_Right_Toe" pos="-0.0033 -0.1248 -0.0644">
+              <joint name="13_Right_Toe_y" type="hinge" axis="0 1 0" range="-0.847 1.560" class="body" />
+              <joint name="13_Right_Toe_z" type="hinge" axis="0 0 1" range="-0.638 0.534" class="body" />
+              <joint name="13_Right_Toe_x" type="hinge" axis="1 0 0" range="-2.071 1.167" class="body" />
+              <geom type="box" name="13_Right_Toe_geom" pos="0 -0.03 0.02" size="0.04 0.035 0.02" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="3_Left_Thigh" pos="0.0815 0.0005 -0.0595">
+        <joint name="3_Left_Thigh_z" type="hinge" axis="0 0 1" range="-0.781 1.434" class="body" />
+        <joint name="3_Left_Thigh_y" type="hinge" axis="0 1 0" range="-1.043 0.853" class="body" />
+        <joint name="3_Left_Thigh_x" type="hinge" axis="1 0 0" range="-2.702 0.626" class="body" />
+        <geom type="capsule" name="3_Left_Thigh_geom0" size="0.065" fromto="0.0000 0.0000 0.0000 0.0019 0.0039 -0.3083" />
+        <body name="6_Left_Shin" pos="0.0022 0.0046 -0.3627">
+          <joint name="6_Left_Shin_z" type="hinge" axis="0 0 1" range="-1.033 0.999" class="body" />
+          <joint name="6_Left_Shin_y" type="hinge" axis="0 1 0" range="-0.774 0.869" class="body" />
+          <joint name="6_Left_Shin_x" type="hinge" axis="1 0 0" range="-0.295 2.896" class="body" />
+          <geom type="capsule" name="6_Left_Shin_geom0" size="0.05" fromto="0.0000 0.0000 0.0000 -0.0019 0.0156 -0.3193" />
+          <body name="9_Left_Foot" pos="-0.0022 0.0184 -0.3757">
+            <joint name="9_Left_Foot_z" type="hinge" axis="0 0 1" range="-0.869 0.957" class="body" />
+            <joint name="9_Left_Foot_y" type="hinge" axis="0 1 0" range="-0.784 0.864" class="body" />
+            <joint name="9_Left_Foot_x" type="hinge" axis="1 0 0" range="-1.149 1.257" class="body" />
+            <geom type="box" name="9_Left_Foot_geom" pos="0.0016 -0.0324 -0.0272" size="0.0450 0.0924 0.0272" />
+            <body name="14_Left_Toe" pos="0.0033 -0.1248 -0.0644">
+              <joint name="14_Left_Toe_x" type="hinge" axis="1 0 0" range="-2.159 1.034" class="body" />
+              <joint name="14_Left_Toe_z" type="hinge" axis="0 0 1" range="-0.687 0.652" class="body" />
+              <joint name="14_Left_Toe_y" type="hinge" axis="0 1 0" range="-1.115 0.838" class="body" />
+              <geom type="box" name="14_Left_Toe_geom" pos="0 -0.03 0.02" size="0.04 0.035 0.02" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="1_Spine_x" joint="1_Spine_x" kp="1000" kv="100.0" ctrlrange="-0.499 1.509" forcerange="-500 500" />
+    <position name="1_Spine_y" joint="1_Spine_y" kp="1000" kv="100.0" ctrlrange="-0.625 0.612" forcerange="-500 500" />
+    <position name="1_Spine_z" joint="1_Spine_z" kp="1000" kv="100.0" ctrlrange="-0.724 0.803" forcerange="-500 500" />
+    <position name="4_Spine_z" joint="4_Spine_z" kp="1000" kv="100.0" ctrlrange="-0.549 0.610" forcerange="-500 500" />
+    <position name="4_Spine_y" joint="4_Spine_y" kp="1000" kv="100.0" ctrlrange="-0.454 0.483" forcerange="-500 500" />
+    <position name="4_Spine_x" joint="4_Spine_x" kp="1000" kv="100.0" ctrlrange="-0.446 0.848" forcerange="-500 500" />
+    <position name="7_Spine_z" joint="7_Spine_z" kp="1000" kv="100.0" ctrlrange="-0.512 0.576" forcerange="-500 500" />
+    <position name="7_Spine_y" joint="7_Spine_y" kp="1000" kv="100.0" ctrlrange="-0.464 0.475" forcerange="-500 500" />
+    <position name="7_Spine_x" joint="7_Spine_x" kp="1000" kv="100.0" ctrlrange="-0.485 0.848" forcerange="-500 500" />
+    <position name="10_Left_Shoulder_z" joint="10_Left_Shoulder_z" kp="500" kv="50.0" ctrlrange="-1.375 0.800" forcerange="-200 200" />
+    <position name="10_Left_Shoulder_x" joint="10_Left_Shoulder_x" kp="500" kv="50.0" ctrlrange="-1.080 0.789" forcerange="-200 200" />
+    <position name="10_Left_Shoulder_y" joint="10_Left_Shoulder_y" kp="500" kv="50.0" ctrlrange="-1.266 0.856" forcerange="-200 200" />
+    <position name="15_Left_Upper_Arm_x" joint="15_Left_Upper_Arm_x" kp="500" kv="50.0" ctrlrange="-3.142 3.142" forcerange="-200 200" />
+    <position name="15_Left_Upper_Arm_z" joint="15_Left_Upper_Arm_z" kp="500" kv="50.0" ctrlrange="-1.703 1.310" forcerange="-200 200" />
+    <position name="15_Left_Upper_Arm_y" joint="15_Left_Upper_Arm_y" kp="500" kv="50.0" ctrlrange="-3.142 3.142" forcerange="-200 200" />
+    <position name="18_Left_Forearm_z" joint="18_Left_Forearm_z" kp="300" kv="30.0" ctrlrange="-2.875 0.260" forcerange="-150 150" />
+    <position name="18_Left_Forearm_y" joint="18_Left_Forearm_y" kp="300" kv="30.0" ctrlrange="-0.853 0.936" forcerange="-150 150" />
+    <position name="18_Left_Forearm_x" joint="18_Left_Forearm_x" kp="300" kv="30.0" ctrlrange="-2.229 1.526" forcerange="-150 150" />
+    <position name="20_Left_Hand_y" joint="20_Left_Hand_y" kp="300" kv="30.0" ctrlrange="-1.883 1.315" forcerange="-50 50" />
+    <position name="20_Left_Hand_z" joint="20_Left_Hand_z" kp="300" kv="30.0" ctrlrange="-1.307 1.301" forcerange="-50 50" />
+    <position name="20_Left_Hand_x" joint="20_Left_Hand_x" kp="300" kv="30.0" ctrlrange="-2.918 1.921" forcerange="-50 50" />
+    <position name="11_Right_Shoulder_z" joint="11_Right_Shoulder_z" kp="500" kv="50.0" ctrlrange="-0.895 1.236" forcerange="-200 200" />
+    <position name="11_Right_Shoulder_y" joint="11_Right_Shoulder_y" kp="500" kv="50.0" ctrlrange="-0.847 1.022" forcerange="-200 200" />
+    <position name="11_Right_Shoulder_x" joint="11_Right_Shoulder_x" kp="500" kv="50.0" ctrlrange="-1.264 0.820" forcerange="-200 200" />
+    <position name="16_Right_Upper_Arm_z" joint="16_Right_Upper_Arm_z" kp="500" kv="50.0" ctrlrange="-3.142 2.313" forcerange="-200 200" />
+    <position name="16_Right_Upper_Arm_y" joint="16_Right_Upper_Arm_y" kp="500" kv="50.0" ctrlrange="-1.688 1.092" forcerange="-200 200" />
+    <position name="16_Right_Upper_Arm_x" joint="16_Right_Upper_Arm_x" kp="500" kv="50.0" ctrlrange="-2.223 3.142" forcerange="-200 200" />
+    <position name="19_Right_Forearm_z" joint="19_Right_Forearm_z" kp="300" kv="30.0" ctrlrange="-0.260 2.878" forcerange="-150 150" />
+    <position name="19_Right_Forearm_y" joint="19_Right_Forearm_y" kp="300" kv="30.0" ctrlrange="-0.986 1.003" forcerange="-150 150" />
+    <position name="19_Right_Forearm_x" joint="19_Right_Forearm_x" kp="300" kv="30.0" ctrlrange="-1.612 1.816" forcerange="-150 150" />
+    <position name="21_Right_Hand_x" joint="21_Right_Hand_x" kp="300" kv="30.0" ctrlrange="-2.258 1.888" forcerange="-50 50" />
+    <position name="21_Right_Hand_z" joint="21_Right_Hand_z" kp="300" kv="30.0" ctrlrange="-1.142 1.228" forcerange="-50 50" />
+    <position name="21_Right_Hand_y" joint="21_Right_Hand_y" kp="300" kv="30.0" ctrlrange="-1.251 1.839" forcerange="-50 50" />
+    <position name="12_Neck_x" joint="12_Neck_x" kp="500" kv="50.0" ctrlrange="-1.135 0.834" forcerange="-100 100" />
+    <position name="12_Neck_y" joint="12_Neck_y" kp="500" kv="50.0" ctrlrange="-0.688 0.732" forcerange="-100 100" />
+    <position name="12_Neck_z" joint="12_Neck_z" kp="500" kv="50.0" ctrlrange="-1.015 1.037" forcerange="-100 100" />
+    <position name="17_Head_x" joint="17_Head_x" kp="500" kv="50.0" ctrlrange="-1.427 0.929" forcerange="-100 100" />
+    <position name="17_Head_y" joint="17_Head_y" kp="500" kv="50.0" ctrlrange="-0.840 0.867" forcerange="-100 100" />
+    <position name="17_Head_z" joint="17_Head_z" kp="500" kv="50.0" ctrlrange="-1.464 1.689" forcerange="-100 100" />
+    <position name="2_Right_Thigh_z" joint="2_Right_Thigh_z" kp="800" kv="80.0" ctrlrange="-1.380 0.801" forcerange="-500 500" />
+    <position name="2_Right_Thigh_y" joint="2_Right_Thigh_y" kp="800" kv="80.0" ctrlrange="-0.826 1.120" forcerange="-500 500" />
+    <position name="2_Right_Thigh_x" joint="2_Right_Thigh_x" kp="800" kv="80.0" ctrlrange="-2.724 0.673" forcerange="-500 500" />
+    <position name="5_Right_Shin_x" joint="5_Right_Shin_x" kp="800" kv="80.0" ctrlrange="-0.296 2.937" forcerange="-500 500" />
+    <position name="5_Right_Shin_y" joint="5_Right_Shin_y" kp="800" kv="80.0" ctrlrange="-0.474 0.600" forcerange="-500 500" />
+    <position name="5_Right_Shin_z" joint="5_Right_Shin_z" kp="800" kv="80.0" ctrlrange="-1.393 0.997" forcerange="-500 500" />
+    <position name="8_Right_Foot_x" joint="8_Right_Foot_x" kp="800" kv="80.0" ctrlrange="-1.302 1.199" forcerange="-300 300" />
+    <position name="8_Right_Foot_y" joint="8_Right_Foot_y" kp="800" kv="80.0" ctrlrange="-0.893 0.792" forcerange="-300 300" />
+    <position name="8_Right_Foot_z" joint="8_Right_Foot_z" kp="800" kv="80.0" ctrlrange="-0.970 0.909" forcerange="-300 300" />
+    <position name="13_Right_Toe_y" joint="13_Right_Toe_y" kp="500" kv="50.0" ctrlrange="-0.847 1.560" forcerange="-100 100" />
+    <position name="13_Right_Toe_z" joint="13_Right_Toe_z" kp="500" kv="50.0" ctrlrange="-0.638 0.534" forcerange="-100 100" />
+    <position name="13_Right_Toe_x" joint="13_Right_Toe_x" kp="500" kv="50.0" ctrlrange="-2.071 1.167" forcerange="-100 100" />
+    <position name="3_Left_Thigh_z" joint="3_Left_Thigh_z" kp="800" kv="80.0" ctrlrange="-0.781 1.434" forcerange="-500 500" />
+    <position name="3_Left_Thigh_y" joint="3_Left_Thigh_y" kp="800" kv="80.0" ctrlrange="-1.043 0.853" forcerange="-500 500" />
+    <position name="3_Left_Thigh_x" joint="3_Left_Thigh_x" kp="800" kv="80.0" ctrlrange="-2.702 0.626" forcerange="-500 500" />
+    <position name="6_Left_Shin_z" joint="6_Left_Shin_z" kp="800" kv="80.0" ctrlrange="-1.033 0.999" forcerange="-500 500" />
+    <position name="6_Left_Shin_y" joint="6_Left_Shin_y" kp="800" kv="80.0" ctrlrange="-0.774 0.869" forcerange="-500 500" />
+    <position name="6_Left_Shin_x" joint="6_Left_Shin_x" kp="800" kv="80.0" ctrlrange="-0.295 2.896" forcerange="-500 500" />
+    <position name="9_Left_Foot_z" joint="9_Left_Foot_z" kp="800" kv="80.0" ctrlrange="-0.869 0.957" forcerange="-300 300" />
+    <position name="9_Left_Foot_y" joint="9_Left_Foot_y" kp="800" kv="80.0" ctrlrange="-0.784 0.864" forcerange="-300 300" />
+    <position name="9_Left_Foot_x" joint="9_Left_Foot_x" kp="800" kv="80.0" ctrlrange="-1.149 1.257" forcerange="-300 300" />
+    <position name="14_Left_Toe_x" joint="14_Left_Toe_x" kp="500" kv="50.0" ctrlrange="-2.159 1.034" forcerange="-100 100" />
+    <position name="14_Left_Toe_z" joint="14_Left_Toe_z" kp="500" kv="50.0" ctrlrange="-0.687 0.652" forcerange="-100 100" />
+    <position name="14_Left_Toe_y" joint="14_Left_Toe_y" kp="500" kv="50.0" ctrlrange="-1.115 0.838" forcerange="-100 100" />
+  </actuator>
+</mujoco>

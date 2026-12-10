@@ -1,0 +1,184 @@
+{
+ "filter": {
+  "n_test": 171,
+  "success_all": 0.6900584795321637,
+  "kept_all_10": 57.61221656640444,
+  "succ_kept_10": 79.13669064748201,
+  "succ_rej_10": 25.0,
+  "kept_all_0": 42.48033317908376,
+  "succ_kept_0": 89.7196261682243
+ },
+ "feas_bins": {
+  "0%": [
+   0.897196261682243,
+   107
+  ],
+  "0\u201310%": [
+   0.4375,
+   32
+  ],
+  "10\u201330%": [
+   0.4166666666666667,
+   12
+  ],
+  ">30%": [
+   0.15,
+   20
+  ]
+ },
+ "feas_auc": 0.824272465622002,
+ "paired": [
+  {
+   "vs": "new reward",
+   "condition": "nominal",
+   "diff": 4.861,
+   "lo": -1.389,
+   "hi": 11.111,
+   "p": 0.189
+  },
+  {
+   "vs": "new reward",
+   "condition": "friction_x0.5",
+   "diff": 2.083,
+   "lo": -6.944,
+   "hi": 11.111,
+   "p": 0.761
+  },
+  {
+   "vs": "new reward",
+   "condition": "friction_x1.5",
+   "diff": -2.778,
+   "lo": -9.722,
+   "hi": 4.167,
+   "p": 0.557
+  },
+  {
+   "vs": "new reward",
+   "condition": "mass_x1.15",
+   "diff": 1.389,
+   "lo": -4.167,
+   "hi": 6.944,
+   "p": 0.815
+  },
+  {
+   "vs": "new reward",
+   "condition": "motors_x0.8",
+   "diff": -4.167,
+   "lo": -9.722,
+   "hi": 1.389,
+   "p": 0.21
+  },
+  {
+   "vs": "new reward",
+   "condition": "pushes",
+   "diff": 4.861,
+   "lo": -3.472,
+   "hi": 13.194,
+   "p": 0.337
+  },
+  {
+   "vs": "from scratch",
+   "condition": "nominal",
+   "diff": 9.028,
+   "lo": 2.083,
+   "hi": 15.972,
+   "p": 0.024
+  },
+  {
+   "vs": "from scratch",
+   "condition": "friction_x0.5",
+   "diff": -10.417,
+   "lo": -18.75,
+   "hi": -2.778,
+   "p": 0.02
+  },
+  {
+   "vs": "from scratch",
+   "condition": "friction_x1.5",
+   "diff": 1.389,
+   "lo": -5.556,
+   "hi": 8.333,
+   "p": 0.845
+  },
+  {
+   "vs": "from scratch",
+   "condition": "mass_x1.15",
+   "diff": 9.722,
+   "lo": 3.472,
+   "hi": 15.972,
+   "p": 0.004
+  },
+  {
+   "vs": "from scratch",
+   "condition": "motors_x0.8",
+   "diff": 4.167,
+   "lo": -2.083,
+   "hi": 10.417,
+   "p": 0.286
+  },
+  {
+   "vs": "from scratch",
+   "condition": "pushes",
+   "diff": 10.417,
+   "lo": 1.389,
+   "hi": 19.444,
+   "p": 0.036
+  }
+ ],
+ "long": {
+  "rho_success_jointspeed": -0.3877629687504423,
+  "rho_success_length": -0.09649100273761668,
+  "rho_surv_jointspeed": -0.3870243523073442,
+  "rho_surv_length": -0.1597123359414811,
+  "n": 144
+ },
+ "multi": [
+  {
+   "topology": "hexapod",
+   "test": "new skeleton type",
+   "success": 1.0,
+   "base": 0.15,
+   "n": 20.0
+  },
+  {
+   "topology": "humanoid",
+   "test": "new proportions",
+   "success": 0.35,
+   "base": 0.0,
+   "n": 40.0
+  },
+  {
+   "topology": "humanoid",
+   "test": "trained body",
+   "success": 0.425,
+   "base": 0.05,
+   "n": 160.0
+  },
+  {
+   "topology": "quadruped",
+   "test": "new proportions",
+   "success": 1.0,
+   "base": 0.1,
+   "n": 40.0
+  },
+  {
+   "topology": "quadruped",
+   "test": "trained body",
+   "success": 1.0,
+   "base": 0.224,
+   "n": 76.0
+  }
+ ],
+ "specialist_h00": {
+  "nominal": 0.8031496062992126,
+  "pushes": 0.5275590551181102,
+  "n": 127,
+  "mpjpe": 72.6761818659135
+ },
+ "multi_h00": 0.45,
+ "curves_final": {
+  "h": 0.29175,
+  "q": 0.012375,
+  "spec": 0.137
+ }
+}

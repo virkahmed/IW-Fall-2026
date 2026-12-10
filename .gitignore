@@ -1,0 +1,16 @@
+# training runs: checkpoints, eval videos, per-clip CSVs (~3 GB)
+runs/
+logs/
+logs_test/*.log
+
+# large or generated data (rebuild with import_clips.py / feasibility.py / make_bodies.py / make_test_bodies.py)
+data/*.npz
+data/bodies*/
+
+# media and caches
+*.mp4
+*.gif
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env_path
